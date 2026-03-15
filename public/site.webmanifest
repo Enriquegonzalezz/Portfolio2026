@@ -1,0 +1,14 @@
+{
+  "name": "Enrique Gonzalez - Portfolio",
+  "short_name": "Enrique Dev",
+  "description": "Portfolio de Enrique Gonzalez - Desarrollador Full Stack especializado en React, Next.js, Node.js y más",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "orientation": "portrait-primary",
+  "icons": [],
+  "categories": ["portfolio", "developer", "technology"],
+  "lang": "es-ES",
+  "dir": "ltr"
+}
