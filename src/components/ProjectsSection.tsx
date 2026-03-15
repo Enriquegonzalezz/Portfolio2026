@@ -54,7 +54,7 @@ const PROJECTS = [
     tags: ["Web Development", "Full Stack"],
     color: "#0f3460",
     url: "https://augeve.com",
-    image: "/auge.png",
+    image: "/Auge.png",
     imageMobile: "/auge.webp",
   },
 ];
