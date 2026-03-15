@@ -2,7 +2,7 @@
 import gsap from "gsap";
 import SplitText from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 
 gsap.registerPlugin(SplitText);
 
@@ -10,6 +10,16 @@ export default function Preloader() {
   const articleRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLHeadingElement>(null);
   const barsRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useGSAP(() => {
     // Counter dinámico
@@ -18,16 +28,22 @@ export default function Preloader() {
         let currentValue = 0;
         
         function updateCounter() {
+          // En mobile, ocultar el texto antes (90-95%)
+          const hideTextThreshold = isMobile ? 90 : 100;
+          
+          if (currentValue >= hideTextThreshold && articleRef.current && !articleRef.current.classList.contains('hidden')) {
+            gsap.to(articleRef.current, {
+              y: -70,
+              opacity: 0,
+              duration: 0.5,
+              ease: "power2.inOut"
+            });
+            articleRef.current.classList.add('hidden');
+          }
+          
           if (currentValue === 100) {
             // Animar opacity a 0 cuando llega a 100%
             gsap.to(counterRef.current!, {
-              y: -70,
-              opacity: 0,
-              duration: 0.7,
-              ease: "power2.inOut"
-            });
-
-            gsap.to(articleRef.current, {
               y: -70,
               opacity: 0,
               duration: 0.7,
@@ -92,16 +108,16 @@ export default function Preloader() {
       // Primero mostrar las barras
       gsap.set(bars, { scaleY: 1, transformOrigin: "bottom" });
 
-      // Luego hacerlas salir hacia arriba con stagger
+      // Luego hacerlas salir hacia arriba desde el bottom con stagger
       gsap.to(bars, {
-        height: 0,
+        scaleY: 0,
         duration: 1.2,
         delay: 2.5,
         stagger: {
           amount: 0.3
         },
         ease: "power4.inOut",
-        transformOrigin: "top"
+        transformOrigin: "bottom"
       });
     }
 
@@ -153,7 +169,6 @@ export default function Preloader() {
 
         .preloader article {
           font-family: 'Mango Grotesque', sans-serif;
-
           text-transform: uppercase;
           z-index: 10001;
           color: var(--blanquecino);
@@ -161,10 +176,20 @@ export default function Preloader() {
           width:100%;
           height:100%;
           display:flex;
+          flex-direction: column;
           align-items: center;
           justify-content: center;
-          font-size: 4vw;
+          font-size: clamp(1.5rem, 4vw, 4rem);
           font-family: 'Mango Grotesque', sans-serif;
+          gap: 1.5rem;
+          padding: 0 1rem;
+          text-align: center;
+        }
+
+        .preloader-divider {
+          width: clamp(3em, 4em, 5em);
+          height: 2px;
+          background: var(--blanquecino);
         }
 
         .counter {
@@ -174,10 +199,10 @@ export default function Preloader() {
           display:flex;
           align-items: flex-end;
           justify-content: flex-end;
-          font-size: 12vw;
+          font-size: clamp(4rem, 12vw, 12rem);
           font-family: 'Mango Grotesque', sans-serif;
           z-index: 10001;
-          padding: 0em 0.4em;
+          padding: 2rem 3rem;
           color: var(--blanquecino);
         }
 
@@ -194,7 +219,7 @@ export default function Preloader() {
 
         .bar {
           width: 12.5vw;
-          height: 105vh;
+          height: 100vh;
           background: var(--negrote);
           border-right: 1px solid #9c9c9c60;
         }
@@ -207,11 +232,29 @@ export default function Preloader() {
           .overlay {
             grid-template-columns: repeat(4, 1fr);
           }
+
+          .preloader article {
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            gap: 1rem;
+          }
+
+          .counter {
+            font-size: clamp(3rem, 15vw, 8rem);
+            padding: 1rem 1.5rem;
+          }
+
+          .bar {
+            width: 25vw;
+          }
         }
       `}</style>
       
       <div className="preloader">
-        <article ref={articleRef}>have a design? --- i develop</article>
+        <article ref={articleRef}>
+          <span> tienes un diseño?</span>
+          <div className="preloader-divider"></div>
+          <span>yo lo desarrollo</span>
+        </article>
         <h1 className="counter" ref={counterRef}>0%</h1>
 
         <div className="overlay" ref={barsRef}>

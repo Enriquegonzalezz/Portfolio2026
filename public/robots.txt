@@ -1,0 +1,20 @@
+# robots.txt para Portfolio de Enrique Gonzalez
+# https://developers.google.com/search/docs/crawling-indexing/robots/intro
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://midominioqueniidea.com/sitemap.xml
+
+# Bloquear archivos sensibles
+Disallow: /api/
+Disallow: /_next/static/
+Disallow: /*.json$
+
+# Permitir crawlers de redes sociales
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
