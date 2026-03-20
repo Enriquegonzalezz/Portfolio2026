@@ -126,6 +126,11 @@ export default function AboutSection() {
   return (
     <>
       <style>{`
+        /* GSAP pin-spacer - debe estar debajo de project-card */
+        .pin-spacer {
+          z-index: 0 !important;
+        }
+
         .about-section {
           width: 100vw;
           background-color: #000;
@@ -162,6 +167,8 @@ export default function AboutSection() {
           height: 100vh;
           position: relative;
           flex-shrink: 0;
+          z-index: 0;
+          pointer-events: none;
         }
 
         /* Mitad superior — ocupa la mitad de arriba */
@@ -171,7 +178,8 @@ export default function AboutSection() {
           height: 50%;
           display: grid;
           grid-template-columns: 1fr 1fr;
-          z-index: 2;
+          z-index: 1;
+          pointer-events: none;
         }
 
         /* Mitad inferior */
@@ -181,7 +189,8 @@ export default function AboutSection() {
           height: 50%;
           display: grid;
           grid-template-columns: 1fr 1fr;
-          z-index: 2;
+          z-index: 1;
+          pointer-events: none;
         }
 
         .about-card {
@@ -192,6 +201,7 @@ export default function AboutSection() {
           background: #000;
           border: 1px solid rgba(255,255,255,0.08);
           overflow: hidden;
+          pointer-events: auto;
         }
 
         .about-card[data-id="tl"] { justify-content: flex-end; align-items: flex-end; text-align: right; }

@@ -75,6 +75,36 @@ export default function ProjectsSection() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  useEffect(() => {
+    // Debug: detectar qué elemento está bloqueando Tiendas Daka
+    const detectBlockingElement = (e: MouseEvent) => {
+      const elementAtPoint = document.elementFromPoint(e.clientX, e.clientY);
+      if (elementAtPoint) {
+        const computedStyle = window.getComputedStyle(elementAtPoint);
+        console.log('🔍 ELEMENTO ENCIMA DE TIENDAS DAKA:', {
+          tagName: elementAtPoint.tagName,
+          className: elementAtPoint.className,
+          id: elementAtPoint.id,
+          zIndex: computedStyle.zIndex,
+          pointerEvents: computedStyle.pointerEvents,
+          position: computedStyle.position,
+          element: elementAtPoint
+        });
+      }
+    };
+
+    // Agregar listener después de un pequeño delay para asegurar que todo esté renderizado
+    const timer = setTimeout(() => {
+      document.addEventListener('mousemove', detectBlockingElement);
+      console.log('🎯 Debug activado: mueve el mouse sobre Tiendas Daka para ver qué lo bloquea');
+    }, 2000);
+
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('mousemove', detectBlockingElement);
+    };
+  }, []);
+
   useGSAP(() => {
     const track = trackRef.current;
     const outer = outerRef.current;
@@ -153,19 +183,20 @@ export default function ProjectsSection() {
         .projects-slide-content {
           position: absolute;
           inset: 0;
-          z-index: 1;
+          z-index: 10;
           display: flex;
           justify-content: center;
           align-items: center;
           padding: 1.5rem 0 3rem 0;
+          pointer-events: none;
         }
 
         .projects-slide-inner {
           width: clamp(320px, 70vw, 960px);
           display: flex;
           flex-direction: column;
-          
           height: 100%;
+          pointer-events: none;
         }
 
         .projects-heading {
@@ -173,6 +204,7 @@ export default function ProjectsSection() {
           flex-direction: column;
           line-height: 1;
           pointer-events: none;
+          z-index: 1;
         }
 
         .projects-heading-sub {
@@ -206,7 +238,8 @@ export default function ProjectsSection() {
           display: block;
           text-decoration: none;
           color: inherit;
-          z-index: 10;
+          z-index: 9999;
+          pointer-events: auto;
         }
 
         .project-card-placeholder {
